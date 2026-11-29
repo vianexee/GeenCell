@@ -1,0 +1,468 @@
+/* ==========================================================================
+   GREEN CEEL: Efek Tampilan & Animasi (Dimuat setelah style.css)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. HERO DECORATION & ROTATING TEXT
+   ========================================================================== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::before {
+  right: -4%;
+  top: -8%;
+  width: 420px;
+  height: 420px;
+  max-width: 80%;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--brand-soft),
+    transparent 68%
+  );
+}
+
+.hero::after {
+  left: -6%;
+  bottom: -20%;
+  width: 320px;
+  height: 320px;
+  max-width: 70%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 70%
+  );
+}
+
+.rot {
+  color: var(--brand);
+  display: inline-block;
+}
+
+.rot.out {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* ==========================================================================
+     2. HEADER SCROLL, PROGRESS BAR & RUNNING TICKER
+     ========================================================================== */
+.hdr.sc {
+  box-shadow: 0 6px 20px rgba(16, 38, 28, 0.12);
+}
+
+.prog {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 3px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--accent);
+}
+
+.ticker {
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  overflow: hidden;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ticker .track {
+  display: flex;
+  width: max-content;
+}
+
+.ticker .grp {
+  display: flex;
+}
+
+.ticker .grp span {
+  padding: 8px 26px;
+  white-space: nowrap;
+}
+
+.ticker .grp span::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+     3. PROMO STRIP, PRODUCT IMAGES & BUTTON STATES
+     ========================================================================== */
+.strip {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+}
+
+.strip .card {
+  flex: 0 0 min(230px, 70vw);
+  scroll-snap-align: start;
+}
+
+.btn.added {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.thumb,
+.big,
+.li .t {
+  overflow: hidden;
+}
+
+.pimg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.logo-img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: none;
+  border-radius: 8px;
+}
+
+/* ==========================================================================
+     4. STORE STATUS & INFO CARDS
+     ========================================================================== */
+.open {
+  margin-top: 12px;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.open .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  flex: none;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.ic-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ic-card b {
+  font-family: var(--f-display);
+  font-size: 16px;
+}
+
+.ic-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.ic-card .btn {
+  align-self: flex-start;
+}
+
+.ic-card .cta {
+  margin-top: 4px;
+}
+
+#shopPhone {
+  font-family: var(--f-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+     5. BACK TO TOP & CHECKOUT CONFETTI
+     ========================================================================== */
+.totop {
+  position: fixed;
+  right: calc(18px + env(safe-area-inset-right, 0px));
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--brand);
+  color: var(--brand-ink);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow);
+  z-index: 55;
+}
+
+.totop svg {
+  width: 22px;
+  height: 22px;
+}
+
+.ok {
+  position: relative;
+}
+
+.cf {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confetti 1.5s ease-out forwards;
+}
+
+/* ==========================================================================
+     6. KEYFRAMES
+     ========================================================================== */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 50%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.35;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slidein {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes popin {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -47%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes bump {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.45);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-24px, 18px) scale(1.08);
+  }
+}
+
+@keyframes marq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+  }
+}
+
+/* ==========================================================================
+     7. MOTION PREFERENCES (ACCESSIBILITY)
+     ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .open .dot {
+    animation: pulse 2s infinite;
+  }
+
+  .rot {
+    transition: opacity 0.25s, transform 0.25s;
+  }
+
+  .hero::before {
+    animation: float 10s ease-in-out infinite alternate;
+  }
+
+  .hero::after {
+    animation: float 13s ease-in-out infinite alternate-reverse;
+  }
+
+  .ticker .track {
+    animation: marq 36s linear infinite;
+  }
+
+  .ticker:hover .track {
+    animation-play-state: paused;
+  }
+
+  .card {
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--brand);
+  }
+
+  .thumb svg,
+  .thumb .pimg {
+    transition: transform 0.3s;
+  }
+
+  .card:hover .thumb svg {
+    transform: scale(1.12) rotate(-5deg);
+  }
+
+  .card:hover .thumb .pimg {
+    transform: scale(1.06);
+  }
+
+  .cat:hover svg {
+    animation: wiggle 0.5s;
+  }
+
+  .sc {
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .sc:hover {
+    transform: translateY(-3px);
+    border-color: var(--brand);
+  }
+
+  .ov {
+    animation: fade 0.2s ease;
+  }
+
+  .drawer {
+    animation: slidein 0.28s ease;
+  }
+
+  .modal {
+    animation: popin 0.22s ease;
+  }
+
+  .badge.bump {
+    animation: bump 0.45s;
+  }
+
+  .card.rise {
+    animation: rise 0.45s ease backwards;
+  }
+
+  .rv.in {
+    animation: rise 0.55s ease both;
+  }
+
+  .prog {
+    transition: transform 0.1s linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker .dup {
+    display: none;
+  }
+
+  .ticker .track {
+    width: auto;
+  }
+
+  .ticker .grp {
+    flex-wrap: wrap;
+  }
+}
