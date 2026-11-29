@@ -1,270 +1,315 @@
-<!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="claude:viewport-fit-sides" content="cover">
-  <title>GREEN CEEL</title>
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #fff;
+        color: #000;
+      }
+      img {
+        max-width: 100%;
+      }
+      [hidden]:not([hidden="until-found" i]) {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <title>GREEN CEEL</title>
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="animations.css" />
 
-  <!-- Fonts & Stylesheets -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="animations.css">
-
-  <!-- Base Reset -->
-  <style>
-    :root {
-      color-scheme: light;
-      box-sizing: border-box;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    html {
-      scroll-padding-top: env(safe-area-inset-top, 0px);
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font: 14px -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #fff;
-      color: #000;
-    }
-
-    img {
-      max-width: 100%;
-    }
-
-    [hidden]:not([hidden=until-found i]) {
-      display: none !important;
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ======================================================================
-       HEADER & NAVIGATION
-       ====================================================================== -->
-  <header class="hdr">
-    <div class="wrap">
-      <a class="logo" href="#atas" aria-label="GREEN CEEL, ke atas">
-        <svg viewBox="0 0 40 40" aria-hidden="true">
-          <rect width="40" height="40" rx="10" fill="var(--brand)" />
-          <path d="M12 28c0-9 5-15 16-16 0 10-5 16-14 16" fill="none" stroke="var(--brand-ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M12 28l9-9" stroke="var(--brand-ink)" stroke-width="2.6" stroke-linecap="round" />
-        </svg>
-        GREEN CEEL
-      </a>
-
-      <nav class="nav" aria-label="Navigasi utama">
-        <a href="#produk">Produk</a>
-        <a href="#layanan">Layanan</a>
-        <a href="#cara-pesan">Cara pesan</a>
-        <a href="#info-toko">Info toko</a>
-      </nav>
-
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <path d="M20 20l-4-4" />
-        </svg>
-        <input id="q" type="search" placeholder="Cari charger, earbuds, CCTV…" aria-label="Cari produk" autocomplete="off">
-      </div>
-
-      <div class="hbtns">
-        <button class="ibtn" id="themeBtn" aria-label="Ganti tema">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z" />
+    <header class="hdr">
+      <div class="wrap">
+        <a class="logo" href="#atas" aria-label="GREEN CEEL, ke atas">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="10" fill="var(--brand)" />
+            <path
+              d="M12 28c0-9 5-15 16-16 0 10-5 16-14 16"
+              fill="none"
+              stroke="var(--brand-ink)"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12 28l9-9"
+              stroke="var(--brand-ink)"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
           </svg>
-        </button>
-
-        <button class="ibtn primary" id="cartBtn" aria-label="Buka keranjang">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 4h2l2.4 11h10.2L20 7H6" />
-            <circle cx="9" cy="20" r="1.4" />
-            <circle cx="17" cy="20" r="1.4" />
+          GREEN CEEL
+        </a>
+        <nav class="nav" aria-label="Navigasi utama">
+          <a href="#produk">Produk</a><a href="#layanan">Layanan</a
+          ><a href="#cara-pesan">Cara pesan</a
+          ><a href="#info-toko">Info toko</a>
+        </nav>
+        <div class="search">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" />
           </svg>
-          <span class="lbl">Keranjang</span>
-          <span class="badge num" id="cartCount">0</span>
-        </button>
+          <input
+            id="q"
+            type="search"
+            placeholder="Cari charger, earbuds, CCTV…"
+            aria-label="Cari produk"
+            autocomplete="off"
+          />
+        </div>
+        <div class="hbtns">
+          <button class="ibtn" id="themeBtn" aria-label="Ganti tema">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z" />
+            </svg>
+          </button>
+          <button class="ibtn primary" id="cartBtn" aria-label="Buka keranjang">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 4h2l2.4 11h10.2L20 7H6" />
+              <circle cx="9" cy="20" r="1.4" />
+              <circle cx="17" cy="20" r="1.4" /></svg
+            ><span class="lbl">Keranjang</span
+            ><span class="badge num" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="ticker" aria-label="Informasi toko">
+      <div class="track">
+        <div class="grp">
+          <span>Gratis ongkir kurir reguler untuk belanja min. Rp300.000</span
+          ><span>Kode GREENBARU diskon 10% untuk pesanan pertama</span
+          ><span>Paket data, aksesoris, dan servis HP</span
+          ><span>Pesanan dikonfirmasi lewat WhatsApp</span
+          ><span>Buka 24 jam di Ngaliyan, Semarang</span>
+        </div>
+        <div class="grp dup" aria-hidden="true">
+          <span>Gratis ongkir kurir reguler untuk belanja min. Rp300.000</span
+          ><span>Kode GREENBARU diskon 10% untuk pesanan pertama</span
+          ><span>Paket data, aksesoris, dan servis HP</span
+          ><span>Pesanan dikonfirmasi lewat WhatsApp</span
+          ><span>Buka 24 jam di Ngaliyan, Semarang</span>
+        </div>
       </div>
     </div>
-  </header>
 
-  <!-- ======================================================================
-       RUNNING TICKER
-       ====================================================================== -->
-  <div class="ticker" aria-label="Informasi toko">
-    <div class="track">
-      <div class="grp">
-        <span>Gratis ongkir kurir reguler untuk belanja min. Rp300.000</span>
-        <span>Kode GREENBARU diskon 10% untuk pesanan pertama</span>
-        <span>Paket data, aksesoris, dan servis HP</span>
-        <span>Pesanan dikonfirmasi lewat WhatsApp</span>
-        <span>Buka 24 jam di Ngaliyan, Semarang</span>
-      </div>
-      <div class="grp dup" aria-hidden="true">
-        <span>Gratis ongkir kurir reguler untuk belanja min. Rp300.000</span>
-        <span>Kode GREENBARU diskon 10% untuk pesanan pertama</span>
-        <span>Paket data, aksesoris, dan servis HP</span>
-        <span>Pesanan dikonfirmasi lewat WhatsApp</span>
-        <span>Buka 24 jam di Ngaliyan, Semarang</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======================================================================
-       MAIN CONTENT
-       ====================================================================== -->
-  <main id="atas" class="wrap">
-
-    <!-- Hero -->
-    <div class="hero">
-      <div>
-        <div class="eyebrow">Paket data · Aksesoris · Servis HP</div>
-        <h1>Semua kebutuhan <span class="rot" id="rot">gadget</span> Anda, satu toko.</h1>
-        <p>Belanja aksesoris HP, audio, charger, perangkat komputer sampai CCTV. Perangkat bermasalah? Pesan servis dan pemasangan langsung dari sini.</p>
-
-        <div class="cta">
-          <a class="btn primary" href="#produk">Belanja sekarang</a>
-          <a class="btn" href="#layanan">Pesan layanan</a>
-        </div>
-
-        <div class="promo">Pesanan pertama? Pakai kode <b>GREENBARU</b> diskon 10%</div>
-        <div class="open"><span class="dot"></span>Buka 24 jam · Ngaliyan, Semarang</div>
-      </div>
-
-      <div class="cats" id="heroCats" aria-label="Kategori produk"></div>
-    </div>
-
-    <!-- Promo Strip -->
-    <section id="promo">
-      <div class="sh">
+    <main id="atas" class="wrap">
+      <div class="hero">
         <div>
-          <h2>Sedang diskon</h2>
-          <p>Geser ke samping untuk melihat semua.</p>
-        </div>
-      </div>
-      <div class="strip" id="strip"></div>
-    </section>
-
-    <!-- Katalog Produk -->
-    <section id="produk">
-      <div class="sh">
-        <div>
-          <h2>Produk</h2>
-          <p>Pilih kategori atau cari langsung di kolom pencarian.</p>
-        </div>
-      </div>
-
-      <div class="note">
-        Daftar produk, harga, dan stok di halaman ini adalah contoh. Ganti dengan data toko Anda sebelum dipakai berjualan.
-      </div>
-
-      <div class="tools">
-        <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
-        <label class="count" for="sort">Urutkan</label>
-        <select class="sel" id="sort">
-          <option value="rec">Rekomendasi</option>
-          <option value="low">Harga terendah</option>
-          <option value="high">Harga tertinggi</option>
-          <option value="name">Nama A–Z</option>
-        </select>
-      </div>
-
-      <div class="count" id="count" style="margin-bottom: 12px;" aria-live="polite"></div>
-      <div class="grid" id="grid"></div>
-    </section>
-
-    <!-- Layanan Elektronik -->
-    <section id="layanan">
-      <div class="sh">
-        <div>
-          <h2>Layanan elektronik</h2>
-          <p>Isi formulir singkat, kami hubungi Anda lewat WhatsApp untuk konfirmasi jadwal dan biaya.</p>
-        </div>
-      </div>
-      <div class="svc" id="svc"></div>
-    </section>
-
-    <!-- Cara Pesan -->
-    <section id="cara-pesan">
-      <div class="sh">
-        <div>
-          <h2>Cara pesan</h2>
-        </div>
-      </div>
-      <ol class="steps">
-        <li>
-          <b>Pilih produk</b>
-          <span>Cari di katalog, lihat detail, lalu masukkan ke keranjang.</span>
-        </li>
-        <li>
-          <b>Isi data pengiriman</b>
-          <span>Pilih ambil di toko atau kurir, lalu metode pembayaran. Kode voucher bisa dipakai di keranjang.</span>
-        </li>
-        <li>
-          <b>Konfirmasi lewat WhatsApp</b>
-          <span>Kirim ringkasan pesanan, kami cek stok dan kirim instruksi pembayaran.</span>
-        </li>
-      </ol>
-    </section>
-
-    <!-- Info Toko -->
-    <section id="info-toko">
-      <div class="sh">
-        <div>
-          <h2>Info toko</h2>
-          <p>Paket data, aksesoris, dan servis HP.</p>
-        </div>
-      </div>
-
-      <div class="info">
-        <div class="ic-card">
-          <b>Alamat</b>
-          <p>Jl. Raya Ngaliyan, Bringin, Kec. Ngaliyan, Kota Semarang, Jawa Tengah 50181</p>
-          <a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/maps?udm&amp;fvr=1&amp;pvq=Cg0vZy8xMWJ6cnBmbTM3IhAKCmdyZWVuIGNlbGwQAhgDiQHzcHDyr7lloA&amp;lqi=CgpncmVlbiBjZWxsSOeY2_r6qoCACFoUEAAQARgAGAEiCmdyZWVuIGNlbGySARpjZWxsX3Bob25lX2FjY2Vzc29yeV9zdG9yZQ&amp;vet=10CAAQoqAOahcKEwiQubHVo62YAxUAAAAAHQAAAAAQCA..i&amp;cs=1&amp;um=1&amp;ie=UTF-8&amp;fb=1&amp;gl=id&amp;sa=X&amp;ftid=0x2e708aa2a8a74695:0xa065b9aff27070f3">Buka di Google Maps</a>
-        </div>
-
-        <div class="ic-card">
-          <b>Jam buka</b>
-          <p>Buka 24 jam.</p>
-        </div>
-
-        <div class="ic-card">
-          <b>Telepon dan WhatsApp</b>
-          <p class="num" id="shopPhone">0856-4066-7607</p>
+          <div class="eyebrow">Paket data · Aksesoris · Servis HP</div>
+          <h1>
+            Semua kebutuhan <span class="rot" id="rot">gadget</span> Anda, satu
+            toko.
+          </h1>
+          <p>
+            Belanja aksesoris HP, audio, charger, perangkat komputer sampai
+            CCTV. Perangkat bermasalah? Pesan servis dan pemasangan langsung
+            dari sini.
+          </p>
           <div class="cta">
-            <a class="btn primary" target="_blank" rel="noopener" href="https://wa.me/6285640667607">Chat WhatsApp</a>
-            <button class="btn" data-copy="085640667607">Salin nomor</button>
+            <a class="btn primary" href="#produk">Belanja sekarang</a>
+            <a class="btn" href="#layanan">Pesan layanan</a>
+          </div>
+          <div class="promo">
+            Pesanan pertama? Pakai kode <b>GREENBARU</b> diskon 10%
+          </div>
+          <div class="open">
+            <span class="dot"></span>Buka 24 jam · Ngaliyan, Semarang
           </div>
         </div>
+        <div class="cats" id="heroCats" aria-label="Kategori produk"></div>
       </div>
-    </section>
 
-    <!-- Footer -->
-    <footer>
-      <div>
-        <b style="color: var(--ink); font-family: var(--f-display);">GREEN CEEL</b><br>
-        Paket data, aksesoris, dan servis HP.
-      </div>
-      <div>
-        Jl. Raya Ngaliyan, Bringin, Ngaliyan, Semarang 50181<br>
-        Buka 24 jam · <span class="num">0856-4066-7607</span>
-      </div>
-    </footer>
+      <section id="promo">
+        <div class="sh">
+          <div>
+            <h2>Sedang diskon</h2>
+            <p>Geser ke samping untuk melihat semua.</p>
+          </div>
+        </div>
+        <div class="strip" id="strip"></div>
+      </section>
 
-  </main>
+      <section id="produk">
+        <div class="sh">
+          <div>
+            <h2>Produk</h2>
+            <p>Pilih kategori atau cari langsung di kolom pencarian.</p>
+          </div>
+        </div>
+        <div class="note">
+          Daftar produk, harga, dan stok di halaman ini adalah contoh. Ganti
+          dengan data toko Anda sebelum dipakai berjualan.
+        </div>
+        <div class="tools">
+          <div
+            class="chips"
+            id="chips"
+            role="group"
+            aria-label="Filter kategori"
+          ></div>
+          <label class="count" for="sort">Urutkan</label>
+          <select class="sel" id="sort">
+            <option value="rec">Rekomendasi</option>
+            <option value="low">Harga terendah</option>
+            <option value="high">Harga tertinggi</option>
+            <option value="name">Nama A–Z</option>
+          </select>
+        </div>
+        <div
+          class="count"
+          id="count"
+          style="margin-bottom: 12px"
+          aria-live="polite"
+        ></div>
+        <div class="grid" id="grid"></div>
+      </section>
 
-  <!-- ======================================================================
-       MODALS, DRAWERS & SCRIPTS
-       ====================================================================== -->
-  <div id="layer"></div>
-  <div id="toast" class="toast" hidden role="status"></div>
+      <section id="layanan">
+        <div class="sh">
+          <div>
+            <h2>Layanan elektronik</h2>
+            <p>
+              Isi formulir singkat, kami hubungi Anda lewat WhatsApp untuk
+              konfirmasi jadwal dan biaya.
+            </p>
+          </div>
+        </div>
+        <div class="svc" id="svc"></div>
+      </section>
 
-  <script src="app.js"></script>
-  <script src="effects.js"></script>
+      <section id="cara-pesan">
+        <div class="sh">
+          <div><h2>Cara pesan</h2></div>
+        </div>
+        <ol class="steps">
+          <li>
+            <b>Pilih produk</b
+            ><span
+              >Cari di katalog, lihat detail, lalu masukkan ke keranjang.</span
+            >
+          </li>
+          <li>
+            <b>Isi data pengiriman</b
+            ><span
+              >Pilih ambil di toko atau kurir, lalu metode pembayaran. Kode
+              voucher bisa dipakai di keranjang.</span
+            >
+          </li>
+          <li>
+            <b>Konfirmasi lewat WhatsApp</b
+            ><span
+              >Kirim ringkasan pesanan, kami cek stok dan kirim instruksi
+              pembayaran.</span
+            >
+          </li>
+        </ol>
+      </section>
 
-</body>
+      <section id="info-toko">
+        <div class="sh">
+          <div>
+            <h2>Info toko</h2>
+            <p>Paket data, aksesoris, dan servis HP.</p>
+          </div>
+        </div>
+        <div class="info">
+          <div class="ic-card">
+            <b>Alamat</b>
+            <p>
+              Jl. Raya Ngaliyan, Bringin, Kec. Ngaliyan, Kota Semarang, Jawa
+              Tengah 50181
+            </p>
+            <a
+              class="btn"
+              target="_blank"
+              rel="noopener"
+              href="https://maps.google.com/maps?udm&amp;fvr=1&amp;pvq=Cg0vZy8xMWJ6cnBmbTM3IhAKCmdyZWVuIGNlbGwQAhgDiQHzcHDyr7lloA&amp;lqi=CgpncmVlbiBjZWxsSOeY2_r6qoCACFoUEAAQARgAGAEiCmdyZWVuIGNlbGySARpjZWxsX3Bob25lX2FjY2Vzc29yeV9zdG9yZQ&amp;vet=10CAAQoqAOahcKEwiQubHVo62YAxUAAAAAHQAAAAAQCA..i&amp;cs=1&amp;um=1&amp;ie=UTF-8&amp;fb=1&amp;gl=id&amp;sa=X&amp;ftid=0x2e708aa2a8a74695:0xa065b9aff27070f3"
+              >Buka di Google Maps</a
+            >
+          </div>
+          <div class="ic-card">
+            <b>Jam buka</b>
+            <p>Buka 24 jam.</p>
+          </div>
+          <div class="ic-card">
+            <b>Telepon dan WhatsApp</b>
+            <p class="num" id="shopPhone">0856-4066-7607</p>
+            <div class="cta">
+              <a
+                class="btn primary"
+                target="_blank"
+                rel="noopener"
+                href="https://wa.me/6285640667607"
+                >Chat WhatsApp</a
+              >
+              <button class="btn" data-copy="085640667607">Salin nomor</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div>
+          <b style="color: var(--ink); font-family: var(--f-display)"
+            >GREEN CEEL</b
+          ><br />Paket data, aksesoris, dan servis HP.
+        </div>
+        <div>
+          Jl. Raya Ngaliyan, Bringin, Ngaliyan, Semarang 50181<br />Buka 24 jam
+          · <span class="num">0856-4066-7607</span>
+        </div>
+      </footer>
+    </main>
+
+    <div id="layer"></div>
+    <div id="toast" class="toast" hidden role="status"></div>
+
+    <script src="app.js"></script>
+    <script src="effects.js"></script>
+  </body>
 </html>
